@@ -1,0 +1,3 @@
+#!/bin/sh
+# pre-commit hook removed: ruff (Python) is not used in this TypeScript project.
+# Use Prettier + ESLint instead. To enable hooks, use Husky: `npm run prepare`.

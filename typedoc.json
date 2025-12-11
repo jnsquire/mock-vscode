@@ -1,0 +1,15 @@
+{
+  "entryPoints": ["src/index.ts"],
+  "tsconfig": "tsconfig.json",
+  "out": "docs",
+  "exclude": ["**/__tests__/**", "**/*.test.ts"],
+  "excludeExternals": true,
+  "includeVersion": true,
+  "hideGenerator": false,
+  "name": "mock-vscode API (mock)",
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "categorizeByGroup": true
+  ,
+  "logLevel": "Error"
+}
