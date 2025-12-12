@@ -3,7 +3,6 @@
  */
 
 import { EventEmitter, Disposable, MockDisposable } from './events';
-import { Uri } from './uri';
 import { TaskScope, TaskRevealKind, TaskPanelKind, ShellQuoting } from './enums';
 
 interface Thenable<T> {
@@ -123,7 +122,7 @@ export interface TaskExecution {
  * MockTaskExecution - represents a task execution instance in the mock
  * tasks implementation for testing task behaviors.
  */
-class MockTaskExecution implements TaskExecution {
+export class MockTaskExecution implements TaskExecution {
     private _terminated = false;
 
     constructor(public readonly task: Task) {}
@@ -168,7 +167,7 @@ export interface TaskProvider<T extends Task = Task> {
  * MockTasks - mock of the `tasks` namespace exposing task creation
  * and execution helpers for tests.
  */
-class MockTasks {
+export class MockTasks {
     private _taskProviders: Map<string, TaskProvider[]> = new Map();
     private _taskExecutions: TaskExecution[] = [];
 

@@ -4,11 +4,10 @@
 
 import { EventEmitter, Disposable, MockDisposable, CancellationToken } from './events';
 import { Uri } from './uri';
-import { TextDocument } from './textDocument';
+import { TextDocument, MockTextDocument } from './textDocument';
 import { Position, Range, Selection, Diagnostic, Location } from './position';
 import { Thenable, ProviderResult, MarkdownString } from './types';
 import {
-    DiagnosticSeverity,
     CompletionItemKind,
     CompletionTriggerKind,
     SignatureHelpTriggerKind,
@@ -536,7 +535,7 @@ class MockLanguages {
         document: TextDocument,
         languageId: string
     ): Thenable<TextDocument> {
-        if (document instanceof require('./textDocument').MockTextDocument) {
+        if (document instanceof MockTextDocument) {
             (document as any)._setLanguageId(languageId);
         }
         return Promise.resolve(document);

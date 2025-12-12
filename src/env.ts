@@ -21,7 +21,7 @@ export interface Clipboard {
 /**
  * MockClipboard - in-memory clipboard mock used by the env mock.
  */
-class MockClipboard implements Clipboard {
+export class MockClipboard implements Clipboard {
     private _content = '';
 
     readText(): Thenable<string> {
@@ -56,7 +56,7 @@ export interface TelemetryLogger {
  * MockEnv - mock implementation of the `env` namespace providing
  * environment values and helpers for tests.
  */
-class MockEnv {
+export class MockEnv {
     private _appName = 'Visual Studio Code';
     private _appRoot = '/mock/vscode';
     private _appHost = 'desktop';

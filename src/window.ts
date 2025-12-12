@@ -5,7 +5,7 @@
 import { EventEmitter, Disposable, MockDisposable, CancellationToken } from './events';
 import { TextEditor, MockTextEditor } from './textEditor';
 import { TextDocument, MockTextDocument } from './textDocument';
-import { Selection, Range, Position } from './position';
+import { Selection, Range } from './position';
 import { Uri } from './uri';
 import {
     ViewColumn,
@@ -104,7 +104,7 @@ export interface StatusBarItem {
  * MockStatusBarItem - mock implementation of a status bar item.
  * Used to simulate status bar interactions in tests.
  */
-class MockStatusBarItem implements StatusBarItem {
+export class MockStatusBarItem implements StatusBarItem {
     private static _counter = 0;
     readonly id: string;
     alignment: StatusBarAlignment;
@@ -167,7 +167,7 @@ export interface OutputChannel {
 /**
  * MockOutputChannel - lightweight output channel for tests.
  */
-class MockOutputChannel implements OutputChannel {
+export class MockOutputChannel implements OutputChannel {
     private _content = '';
     private _isVisible = false;
     private _disposed = false;
@@ -288,7 +288,7 @@ interface Thenable<T> {
  * MockTerminal - simple terminal mock to capture writes and simulate
  * terminal behavior in unit tests.
  */
-class MockTerminal implements Terminal {
+export class MockTerminal implements Terminal {
     private static _pidCounter = 1000;
     private _pid: number;
     private _disposed = false;
@@ -378,7 +378,7 @@ export interface ColorTheme {
 /**
  * MockColorTheme - mock ColorTheme used by `MockWindow` for tests.
  */
-class MockColorTheme implements ColorTheme {
+export class MockColorTheme implements ColorTheme {
     constructor(public readonly kind: ColorThemeKind = ColorThemeKind.Dark) {}
 }
 
@@ -387,7 +387,7 @@ class MockColorTheme implements ColorTheme {
  * MockWindow - a mock `window` namespace implementation exposing
  * common UI helpers (messages, editors, terminals) for tests.
  */
-class MockWindow {
+export class MockWindow {
     private _activeTextEditor: TextEditor | undefined;
     private _visibleTextEditors: TextEditor[] = [];
     private _terminals: Terminal[] = [];

@@ -1,4 +1,4 @@
-import { lm } from '../lm';
+import { lm, LanguageModelToolResult } from '../lm';
 
 describe('lm mock', () => {
     afterEach(() => {
@@ -8,7 +8,7 @@ describe('lm mock', () => {
     test('register tool and invoke', async () => {
         const tool = {
             invoke: (options: any) =>
-                Promise.resolve(new (require('../lm').LanguageModelToolResult)(['ok'])),
+                Promise.resolve(new LanguageModelToolResult(['ok'])),
         } as any;
 
         const disp = lm.registerTool('t1', tool);

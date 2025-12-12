@@ -133,7 +133,7 @@ export interface DebugConsole {
  * MockDebugConsole - lightweight debug console used by the mock debug
  * namespace to capture output during tests.
  */
-class MockDebugConsole implements DebugConsole {
+export class MockDebugConsole implements DebugConsole {
     private _content = '';
 
     append(value: string): void {
@@ -157,7 +157,7 @@ class MockDebugConsole implements DebugConsole {
  * MockDebugSession - a mock DebugSession representing a running debug
  * session for unit tests.
  */
-class MockDebugSession implements DebugSession {
+export class MockDebugSession implements DebugSession {
     readonly id: string;
     readonly parentSession?: DebugSession;
 
@@ -188,7 +188,7 @@ class MockDebugSession implements DebugSession {
  * MockDebug - top-level mock for the `debug` namespace providing
  * session management and test affordances.
  */
-class MockDebug {
+export class MockDebug {
     private _activeDebugSession: DebugSession | undefined;
     private _activeDebugConsole = new MockDebugConsole();
     private _breakpoints: Breakpoint[] = [];
