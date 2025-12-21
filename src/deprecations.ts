@@ -10,7 +10,7 @@ const warned = new Set<string>();
 function warnOnce(name: string, alt?: string) {
     if (warned.has(name)) return;
     warned.add(name);
-    const msg = `\`mock-vscode\`: '${name}' is deprecated; use '${alt ?? `testing.${name}`} ' instead.`;
+    const msg = `\`mock-vscode\`: '${name}' is deprecated; use '${alt ?? `testing.${name}`}' instead.`;
     // Use console.warn so tests still run but users see migration hint
     // eslint-disable-next-line no-console
     console.warn(msg);
@@ -32,7 +32,6 @@ export const createMockWorkspace = (...args: any[]) => {
 /** @deprecated Use `testing.createMockExtensionContext` */
 export const createMockExtensionContext = (...args: any[]) => {
     warnOnce('createMockExtensionContext', 'testing.createMockExtensionContext');
-    // @ts-expect-error -- forwarding to testing
     return testing.createMockExtensionContext(...args);
 };
 
