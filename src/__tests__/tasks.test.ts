@@ -1,8 +1,9 @@
 import { tasks, Task } from '../tasks';
+import { testing } from '../index';
 
 describe('tasks mock', () => {
     afterEach(() => {
-        tasks._reset();
+        testing.resetAllMocks();
     });
 
     test('register provider and fetch tasks', async () => {

@@ -1,8 +1,9 @@
 import { tests, TestRunProfileKind } from '../tests';
+import { testing } from '../index';
 
 describe('tests namespace mock', () => {
-    afterEach(() => {
-        tests._reset();
+    beforeEach(() => {
+        testing.resetAllMocks();
     });
 
     test('create controller, run and dispose', () => {

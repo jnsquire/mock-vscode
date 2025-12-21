@@ -5,7 +5,7 @@
 import { Uri } from './uri';
 import { Position, Range } from './position';
 import { EndOfLine } from './enums';
-import { Thenable } from './types';
+import type { Thenable } from './types';
 
 export interface TextLine {
     readonly lineNumber: number;

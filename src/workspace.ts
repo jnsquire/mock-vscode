@@ -5,9 +5,10 @@
 import { EventEmitter, Disposable, MockDisposable } from './events';
 import { Uri } from './uri';
 import { TextDocument, MockTextDocument } from './textDocument';
-import { Position, Range, Diagnostic } from './position';
+import { Range } from './position';
 import { TextEdit, MockWorkspaceEdit } from './textEdit';
-import { FileType, ConfigurationTarget, EndOfLine } from './enums';
+import { FileType } from './enums';
+import type { ConfigurationTarget, TextDocumentSaveReason } from './enums';
 import * as path from 'path';
 
 // Workspace Folder
@@ -177,7 +178,7 @@ export interface FileSystem {
  * MockFileSystem - an in-memory FileSystem implementation used by the
  * mock `workspace` to simulate FS operations in tests.
  */
-class MockFileSystem implements FileSystem {
+export class MockFileSystem implements FileSystem {
     private _files: Map<
         string,
         { content: Uint8Array; type: FileType; ctime: number; mtime: number }
@@ -358,6 +359,19 @@ class MockFileSystem implements FileSystem {
     }
 }
 
+/** Type guard for tests to access mock-only file system affordances. */
+export function isMockFileSystem(fs: FileSystem): fs is MockFileSystem {
+    return fs instanceof MockFileSystem;
+}
+
+/** Assert helper for tests to access mock-only file system affordances. */
+export function asMockFileSystem(fs: FileSystem): MockFileSystem {
+    if (!isMockFileSystem(fs)) {
+        throw new Error('Expected a MockFileSystem instance');
+    }
+    return fs;
+}
+
 // Text Document Content Provider
 export interface TextDocumentContentProvider {
     onDidChange?: import('./events').Event<Uri>;
@@ -381,7 +395,7 @@ export interface FileSystemWatcher extends Disposable {
  * MockFileSystemWatcher - simple watcher that emits file change events
  * for the mock file system used in tests.
  */
-class MockFileSystemWatcher implements FileSystemWatcher {
+export class MockFileSystemWatcher implements FileSystemWatcher {
     private _disposed = false;
     private _onDidCreate = new EventEmitter<Uri>();
     private _onDidChange = new EventEmitter<Uri>();
@@ -431,6 +445,23 @@ class MockFileSystemWatcher implements FileSystemWatcher {
     }
 }
 
+/** Type guard for tests to access mock-only file system watcher affordances. */
+export function isMockFileSystemWatcher(
+    watcher: FileSystemWatcher
+): watcher is MockFileSystemWatcher {
+    return watcher instanceof MockFileSystemWatcher;
+}
+
+/** Assert helper for tests to access mock-only file system watcher affordances. */
+export function asMockFileSystemWatcher(
+    watcher: FileSystemWatcher
+): MockFileSystemWatcher {
+    if (!isMockFileSystemWatcher(watcher)) {
+        throw new Error('Expected a MockFileSystemWatcher instance');
+    }
+    return watcher;
+}
+
 // Workspace namespace
 /**
  * MockWorkspace - top-level mock of the `workspace` namespace exposing
@@ -463,7 +494,7 @@ class MockWorkspace {
     private _onDidSaveTextDocument = new EventEmitter<TextDocument>();
     private _onWillSaveTextDocument = new EventEmitter<{
         document: TextDocument;
-        reason: import('./enums').TextDocumentSaveReason;
+        reason: TextDocumentSaveReason;
         waitUntil(thenable: Thenable<readonly TextEdit[]>): void;
     }>();
     private _onDidChangeWorkspaceFolders = new EventEmitter<{
@@ -617,7 +648,7 @@ class MockWorkspace {
         ignoreCreateEvents?: boolean,
         ignoreChangeEvents?: boolean,
         ignoreDeleteEvents?: boolean
-    ): FileSystemWatcher {
+    ): MockFileSystemWatcher {
         const pattern =
             typeof globPattern === 'string' ? globPattern : globPattern.pattern;
         const watcher = new MockFileSystemWatcher(

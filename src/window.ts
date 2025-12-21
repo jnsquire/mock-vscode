@@ -7,13 +7,12 @@ import { TextEditor, MockTextEditor } from './textEditor';
 import { TextDocument, MockTextDocument } from './textDocument';
 import { Selection, Range } from './position';
 import { Uri } from './uri';
-import {
+import { StatusBarAlignment, ColorThemeKind } from './enums';
+import type {
     ViewColumn,
-    StatusBarAlignment,
     QuickPickItemKind,
-    InputBoxValidationSeverity,
     ProgressLocation,
-    ColorThemeKind,
+    TextEditorSelectionChangeKind,
 } from './enums';
 import {
     ThemeColor,
@@ -21,6 +20,7 @@ import {
     MockTextEditorDecorationType,
     TextEditorDecorationType,
     MarkdownString,
+    ThemeIcon,
 } from './types';
 
 // Quick Pick Item
@@ -35,7 +35,7 @@ export interface QuickPickItem {
 }
 
 export interface QuickInputButton {
-    readonly iconPath: Uri | { light: Uri; dark: Uri } | ThemeColor;
+    readonly iconPath: Uri | { light: Uri; dark: Uri } | ThemeIcon;
     readonly tooltip?: string;
 }
 
@@ -46,6 +46,7 @@ export interface QuickPickOptions {
     matchOnDetail?: boolean;
     ignoreFocusOut?: boolean;
     canPickMany?: boolean;
+    onDidSelectItem?(item: QuickPickItem | string): any;
 }
 
 // Input Box
@@ -57,19 +58,7 @@ export interface InputBoxOptions {
     placeHolder?: string;
     password?: boolean;
     ignoreFocusOut?: boolean;
-    validateInput?(
-        value: string
-    ):
-        | string
-        | InputBoxValidationMessage
-        | undefined
-        | null
-        | Thenable<string | InputBoxValidationMessage | undefined | null>;
-}
-
-export interface InputBoxValidationMessage {
-    message: string;
-    severity: InputBoxValidationSeverity;
+    validateInput?(value: string): string | undefined | Thenable<string | undefined>;
 }
 
 // Message options
@@ -151,6 +140,19 @@ export class MockStatusBarItem implements StatusBarItem {
     }
 }
 
+/** Type guard for tests to access mock-only status bar affordances. */
+export function isMockStatusBarItem(item: StatusBarItem): item is MockStatusBarItem {
+    return item instanceof MockStatusBarItem;
+}
+
+/** Assert helper for tests to access mock-only status bar affordances. */
+export function asMockStatusBarItem(item: StatusBarItem): MockStatusBarItem {
+    if (!isMockStatusBarItem(item)) {
+        throw new Error('Expected a MockStatusBarItem instance');
+    }
+    return item;
+}
+
 // Output Channel
 export interface OutputChannel {
     readonly name: string;
@@ -215,6 +217,21 @@ export class MockOutputChannel implements OutputChannel {
     _isDisposed(): boolean {
         return this._disposed;
     }
+}
+
+/** Type guard for tests to access mock-only output channel affordances. */
+export function isMockOutputChannel(
+    channel: OutputChannel
+): channel is MockOutputChannel {
+    return channel instanceof MockOutputChannel;
+}
+
+/** Assert helper for tests to access mock-only output channel affordances. */
+export function asMockOutputChannel(channel: OutputChannel): MockOutputChannel {
+    if (!isMockOutputChannel(channel)) {
+        throw new Error('Expected a MockOutputChannel instance');
+    }
+    return channel;
 }
 
 // Terminal
@@ -359,6 +376,19 @@ export class MockTerminal implements Terminal {
     }
 }
 
+/** Type guard for tests to access mock-only terminal affordances. */
+export function isMockTerminal(terminal: Terminal): terminal is MockTerminal {
+    return terminal instanceof MockTerminal;
+}
+
+/** Assert helper for tests to access mock-only terminal affordances. */
+export function asMockTerminal(terminal: Terminal): MockTerminal {
+    if (!isMockTerminal(terminal)) {
+        throw new Error('Expected a MockTerminal instance');
+    }
+    return terminal;
+}
+
 // Progress
 export interface Progress<T> {
     report(value: T): void;
@@ -390,10 +420,10 @@ export class MockColorTheme implements ColorTheme {
 export class MockWindow {
     private _activeTextEditor: TextEditor | undefined;
     private _visibleTextEditors: TextEditor[] = [];
-    private _terminals: Terminal[] = [];
-    private _activeTerminal: Terminal | undefined;
-    private _statusBarItems: StatusBarItem[] = [];
-    private _outputChannels: OutputChannel[] = [];
+    private _terminals: MockTerminal[] = [];
+    private _activeTerminal: MockTerminal | undefined;
+    private _statusBarItems: MockStatusBarItem[] = [];
+    private _outputChannels: MockOutputChannel[] = [];
     private _activeColorTheme: ColorTheme = new MockColorTheme();
 
     // Event emitters
@@ -402,7 +432,7 @@ export class MockWindow {
     private _onDidChangeTextEditorSelection = new EventEmitter<{
         textEditor: TextEditor;
         selections: readonly Selection[];
-        kind?: import('./enums').TextEditorSelectionChangeKind;
+        kind?: TextEditorSelectionChangeKind;
     }>();
     private _onDidChangeTextEditorVisibleRanges = new EventEmitter<{
         textEditor: TextEditor;
@@ -424,7 +454,12 @@ export class MockWindow {
 
     // Message responses for testing
     private _messageResponses: Map<string, any> = new Map();
-    private _quickPickResponse: any;
+    private _quickPickResponse:
+        | string
+        | QuickPickItem
+        | string[]
+        | QuickPickItem[]
+        | undefined;
     private _inputBoxResponse: string | undefined;
 
     // Events
@@ -541,10 +576,14 @@ export class MockWindow {
         token?: CancellationToken
     ): Thenable<T | undefined>;
     showQuickPick(
-        items: any,
+        items:
+            | string[]
+            | Thenable<string[]>
+            | QuickPickItem[]
+            | Thenable<QuickPickItem[]>,
         options?: QuickPickOptions,
         token?: CancellationToken
-    ): Thenable<any> {
+    ): Thenable<string | QuickPickItem | string[] | QuickPickItem[] | undefined> {
         return Promise.resolve(this._quickPickResponse);
     }
 
@@ -623,18 +662,18 @@ export class MockWindow {
     createStatusBarItem(
         alignment?: StatusBarAlignment,
         priority?: number
-    ): StatusBarItem;
+    ): MockStatusBarItem;
     createStatusBarItem(
         id: string,
         alignment?: StatusBarAlignment,
         priority?: number
-    ): StatusBarItem;
+    ): MockStatusBarItem;
     createStatusBarItem(
         idOrAlignment?: string | StatusBarAlignment,
         alignmentOrPriority?: StatusBarAlignment | number,
         priority?: number
-    ): StatusBarItem {
-        let item: StatusBarItem;
+    ): MockStatusBarItem {
+        let item: MockStatusBarItem;
         if (typeof idOrAlignment === 'string') {
             item = new MockStatusBarItem(
                 (alignmentOrPriority as StatusBarAlignment) ?? StatusBarAlignment.Left,
@@ -651,9 +690,9 @@ export class MockWindow {
     }
 
     // Output channel
-    createOutputChannel(name: string, languageId?: string): OutputChannel;
-    createOutputChannel(name: string, options?: { log: true }): any;
-    createOutputChannel(name: string, optionsOrLanguageId?: any): OutputChannel {
+    createOutputChannel(name: string, languageId?: string): MockOutputChannel;
+    createOutputChannel(name: string, options?: { log: true }): MockOutputChannel;
+    createOutputChannel(name: string, optionsOrLanguageId?: any): MockOutputChannel {
         const channel = new MockOutputChannel(name);
         this._outputChannels.push(channel);
         return channel;
@@ -664,14 +703,14 @@ export class MockWindow {
         name?: string,
         shellPath?: string,
         shellArgs?: string[] | string
-    ): Terminal;
-    createTerminal(options: TerminalOptions): Terminal;
-    createTerminal(options: ExtensionTerminalOptions): Terminal;
+    ): MockTerminal;
+    createTerminal(options: TerminalOptions): MockTerminal;
+    createTerminal(options: ExtensionTerminalOptions): MockTerminal;
     createTerminal(
         nameOrOptions?: string | TerminalOptions | ExtensionTerminalOptions,
         shellPath?: string,
         shellArgs?: string[] | string
-    ): Terminal {
+    ): MockTerminal {
         let options: TerminalOptions | ExtensionTerminalOptions;
         let name: string;
 
@@ -751,13 +790,23 @@ export class MockWindow {
     }
 
     /** Get all status bar items */
-    _getStatusBarItems(): StatusBarItem[] {
+    _getStatusBarItems(): MockStatusBarItem[] {
         return [...this._statusBarItems];
     }
 
     /** Get all output channels */
-    _getOutputChannels(): OutputChannel[] {
+    _getOutputChannels(): MockOutputChannel[] {
         return [...this._outputChannels];
+    }
+
+    /** Get all terminals */
+    _getTerminals(): MockTerminal[] {
+        return [...this._terminals];
+    }
+
+    /** Get active terminal */
+    _getActiveTerminal(): MockTerminal | undefined {
+        return this._activeTerminal;
     }
 
     /** Set active color theme */

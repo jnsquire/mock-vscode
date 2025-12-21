@@ -1,8 +1,9 @@
 import { commands } from '../commands';
+import { testing } from '../index';
 
 describe('commands mock', () => {
     beforeEach(() => {
-        commands._reset();
+        testing.resetAllMocks();
     });
 
     it('registers and executes a command', async () => {

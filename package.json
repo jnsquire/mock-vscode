@@ -23,6 +23,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "test:extension:install": "npm install -D @vscode/test-electron",
+    "test:extension:run": "node ./test/runTest.js",
     "lint": "eslint src --ext .ts",
     "lint:fix": "eslint --fix src --ext .ts",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,json,md}\"",
@@ -39,6 +41,9 @@
   ],
   "author": "",
   "license": "MIT",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
   "devDependencies": {
     "@types/jest": "^29.5.12",
     "@types/node": "^20.11.0",

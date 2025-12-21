@@ -1,10 +1,11 @@
 import { notebooks } from '../notebooks';
+import { testing } from '../index';
 import { Uri } from '../uri';
 import { NotebookCellData, NotebookCellKind } from '../notebooks';
 
 describe('notebooks mock', () => {
     afterEach(() => {
-        notebooks._reset();
+        testing.resetAllMocks();
     });
 
     test('create controller and dispose', () => {

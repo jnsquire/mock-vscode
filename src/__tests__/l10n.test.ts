@@ -1,9 +1,10 @@
 import { l10n } from '../l10n';
+import { testing } from '../index';
 import { Uri } from '../uri';
 
 describe('l10n mock', () => {
     afterEach(() => {
-        l10n._reset();
+        testing.resetAllMocks();
     });
 
     test('bundle translation and placeholders', () => {

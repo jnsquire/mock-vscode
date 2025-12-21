@@ -3,10 +3,12 @@
  */
 
 import { Position, Range } from './position';
+import type { EndOfLine } from './enums';
 
 export class TextEdit {
     range: Range;
     newText: string;
+    newEol?: EndOfLine;
 
     constructor(range: Range, newText: string) {
         this.range = range;
@@ -25,9 +27,9 @@ export class TextEdit {
         return new TextEdit(range, '');
     }
 
-    static setEndOfLine(eol: import('./enums').EndOfLine): TextEdit {
+    static setEndOfLine(eol: EndOfLine): TextEdit {
         const edit = new TextEdit(new Range(0, 0, 0, 0), '');
-        (edit as any).newEol = eol;
+        edit.newEol = eol;
         return edit;
     }
 }

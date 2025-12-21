@@ -4,7 +4,7 @@
 
 import { EventEmitter, Disposable, MockDisposable } from './events';
 import { Uri } from './uri';
-import { DebugConsoleMode } from './enums';
+import type { DebugConsoleMode } from './enums';
 
 interface Thenable<T> {
     then<TResult>(

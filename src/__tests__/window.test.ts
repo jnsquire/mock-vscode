@@ -1,32 +1,33 @@
 import { window } from '../window';
+import { testing } from '../index';
 
 describe('MockWindow', () => {
     beforeEach(() => {
-        window._reset();
+        testing.resetAllMocks();
     });
 
     it('creates and manipulates output channels', () => {
         const ch = window.createOutputChannel('test');
         ch.append('hello');
         ch.appendLine(' world');
-        expect((ch as any)._getContent()).toBe('hello world\n');
+        expect(ch._getContent()).toBe('hello world\n');
         ch.replace('x');
-        expect((ch as any)._getContent()).toBe('x');
+        expect(ch._getContent()).toBe('x');
         ch.clear();
-        expect((ch as any)._getContent()).toBe('');
+        expect(ch._getContent()).toBe('');
         ch.dispose();
-        expect((ch as any)._isDisposed()).toBe(true);
+        expect(ch._isDisposed()).toBe(true);
     });
 
     it('creates terminal and sends text', async () => {
         const term = window.createTerminal('t');
         term.sendText('echo hi');
-        const sent = (term as any)._getSentText();
+        const sent = term._getSentText();
         expect(sent.length).toBe(1);
         expect(sent[0].text).toBe('echo hi');
         const pid = (await term.processId) as number;
         expect(typeof pid).toBe('number');
         term.dispose();
-        expect((term as any)._isDisposed()).toBe(true);
+        expect(term._isDisposed()).toBe(true);
     });
 });

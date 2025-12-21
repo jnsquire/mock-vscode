@@ -3,7 +3,7 @@
  */
 
 import { EventEmitter, Disposable, MockDisposable } from './events';
-import { TaskScope, TaskRevealKind, TaskPanelKind, ShellQuoting } from './enums';
+import type { TaskScope, TaskRevealKind, TaskPanelKind, ShellQuoting } from './enums';
 
 interface Thenable<T> {
     then<TResult>(

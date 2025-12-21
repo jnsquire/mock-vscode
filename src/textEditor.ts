@@ -5,11 +5,12 @@
 import { TextDocument, MockTextDocument } from './textDocument';
 import { Position, Range, Selection } from './position';
 import { SnippetString } from './textEdit';
-import {
+import { TextEditorCursorStyle, TextEditorLineNumbersStyle } from './enums';
+import type {
     EndOfLine,
-    TextEditorCursorStyle,
-    TextEditorLineNumbersStyle,
     TextEditorRevealType,
+    ViewColumn,
+    TextEditorSelectionChangeKind,
 } from './enums';
 import { EventEmitter } from './events';
 import { DecorationOptions, TextEditorDecorationType } from './types';
@@ -38,7 +39,7 @@ export interface TextEditor {
     selections: readonly Selection[];
     readonly visibleRanges: readonly Range[];
     options: TextEditorOptions;
-    readonly viewColumn?: import('./enums').ViewColumn;
+    readonly viewColumn?: ViewColumn;
 
     edit(
         callback: (editBuilder: TextEditorEdit) => void,
@@ -58,7 +59,7 @@ export interface TextEditor {
 
     revealRange(range: Range, revealType?: TextEditorRevealType): void;
 
-    show(column?: import('./enums').ViewColumn): void;
+    show(column?: ViewColumn): void;
     hide(): void;
 }
 
@@ -109,7 +110,7 @@ export interface MockTextEditorOptions {
     selection?: Selection;
     selections?: Selection[];
     options?: TextEditorOptions;
-    viewColumn?: import('./enums').ViewColumn;
+    viewColumn?: ViewColumn;
 }
 
 /**
@@ -121,13 +122,13 @@ export class MockTextEditor implements TextEditor {
     private _selection: Selection;
     private _selections: Selection[];
     private _options: TextEditorOptions;
-    private _viewColumn?: import('./enums').ViewColumn;
+    private _viewColumn?: ViewColumn;
     private _visibleRanges: Range[];
     private _decorations: Map<string, (Range | DecorationOptions)[]> = new Map();
     private _onDidChangeSelection = new EventEmitter<{
         textEditor: TextEditor;
         selections: readonly Selection[];
-        kind?: import('./enums').TextEditorSelectionChangeKind;
+        kind?: TextEditorSelectionChangeKind;
     }>();
     private _isVisible = true;
 
@@ -191,7 +192,7 @@ export class MockTextEditor implements TextEditor {
         this._options = { ...this._options, ...value };
     }
 
-    get viewColumn(): import('./enums').ViewColumn | undefined {
+    get viewColumn(): ViewColumn | undefined {
         return this._viewColumn;
     }
 
@@ -292,7 +293,7 @@ export class MockTextEditor implements TextEditor {
         this._visibleRanges = [range];
     }
 
-    show(column?: import('./enums').ViewColumn): void {
+    show(column?: ViewColumn): void {
         this._isVisible = true;
         if (column !== undefined) {
             this._viewColumn = column;
@@ -328,7 +329,7 @@ export class MockTextEditor implements TextEditor {
     }
 
     /** Set view column */
-    _setViewColumn(column: import('./enums').ViewColumn): void {
+    _setViewColumn(column: ViewColumn): void {
         this._viewColumn = column;
     }
 }

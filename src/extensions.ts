@@ -2,7 +2,7 @@
  * Extensions namespace - Mock implementation of VS Code extensions API
  */
 
-import { EventEmitter, Disposable } from './events';
+import { EventEmitter } from './events';
 import { Uri } from './uri';
 import { ExtensionKind, ExtensionMode } from './enums';
 

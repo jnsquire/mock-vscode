@@ -3,7 +3,7 @@
  */
 
 import { Disposable, MockDisposable } from './events';
-import { Thenable } from './types';
+import type { Thenable } from './types';
 
 type CommandCallback = (...args: any[]) => any;
 

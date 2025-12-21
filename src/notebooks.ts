@@ -6,6 +6,7 @@ import type { ProviderResult } from './types';
 import type { CancellationToken } from './events';
 import type { Uri } from './uri';
 import type { TextDocument } from './textDocument';
+import type { ViewColumn } from './enums';
 
 // Notebook cell kinds
 export enum NotebookCellKind {
@@ -97,7 +98,7 @@ export interface NotebookEditor {
     selection: NotebookRange;
     selections: readonly NotebookRange[];
     readonly visibleRanges: readonly NotebookRange[];
-    readonly viewColumn?: import('./enums').ViewColumn;
+    readonly viewColumn?: ViewColumn;
     revealRange(range: NotebookRange, revealType?: NotebookEditorRevealType): void;
 }
 
