@@ -2,6 +2,8 @@
  * Position, Range, Selection, and related text position classes
  */
 
+import type { DiagnosticSeverity, DiagnosticTag } from './enums';
+
 export class Position {
     constructor(
         public readonly line: number,
@@ -269,20 +271,16 @@ export class DiagnosticRelatedInformation {
 export class Diagnostic {
     public range: Range;
     public message: string;
-    public severity: import('./enums').DiagnosticSeverity;
+    public severity: DiagnosticSeverity;
     public source?: string;
     public code?:
         | string
         | number
         | { value: string | number; target: import('./uri').Uri };
     public relatedInformation?: DiagnosticRelatedInformation[];
-    public tags?: import('./enums').DiagnosticTag[];
+    public tags?: DiagnosticTag[];
 
-    constructor(
-        range: Range,
-        message: string,
-        severity?: import('./enums').DiagnosticSeverity
-    ) {
+    constructor(range: Range, message: string, severity?: DiagnosticSeverity) {
         this.range = range;
         this.message = message;
         this.severity = severity ?? 0; // DiagnosticSeverity.Error

@@ -6,16 +6,18 @@ import { EventEmitter, Disposable, MockDisposable, CancellationToken } from './e
 import { Uri } from './uri';
 import { TextDocument, MockTextDocument } from './textDocument';
 import { Position, Range, Selection, Diagnostic, Location } from './position';
-import { Thenable, ProviderResult, MarkdownString } from './types';
-import {
+import type { Thenable, ProviderResult } from './types';
+import { MarkdownString } from './types';
+import type {
     CompletionItemKind,
     CompletionTriggerKind,
     SignatureHelpTriggerKind,
     SymbolKind,
     DocumentHighlightKind,
     FoldingRangeKind,
-    LanguageStatusSeverity,
+    CodeActionTriggerKind,
 } from './enums';
+import { LanguageStatusSeverity } from './enums';
 
 // Completion
 export interface CompletionItem {
@@ -209,7 +211,7 @@ export class CodeActionKind {
 export interface CodeActionContext {
     readonly diagnostics: readonly Diagnostic[];
     readonly only?: CodeActionKind;
-    readonly triggerKind: import('./enums').CodeActionTriggerKind;
+    readonly triggerKind: CodeActionTriggerKind;
 }
 
 export interface CodeActionProvider {

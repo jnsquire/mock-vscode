@@ -1,8 +1,9 @@
 import { authentication } from '../authentication';
+import { testing } from '../index';
 
 describe('authentication mock', () => {
     afterEach(() => {
-        authentication._reset();
+        testing.resetAllMocks();
     });
 
     test('set mock sessions and getAccounts/getSession', async () => {

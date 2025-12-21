@@ -1,9 +1,10 @@
 import { chat } from '../chat';
 import { CancellationTokenNone } from '../events';
+import { testing } from '../index';
 
 describe('chat mock', () => {
     afterEach(() => {
-        chat._reset();
+        testing.resetAllMocks();
     });
 
     test('create participant and response stream', () => {

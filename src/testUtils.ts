@@ -256,6 +256,52 @@ export function createMockCancellationToken(): {
     };
 }
 
+/**
+ * Create a canonical test context bundling common test helpers.
+ * Useful as a single import for model-generated tests.
+ */
+export function createTestContext() {
+    return {
+        resetAllMocks,
+        window,
+        workspace,
+        createMockTextDocument,
+        createMockTextEditor,
+        createMockExtensionContext,
+        setupActiveEditor,
+        addMockFile,
+        mockQuickPickResponse,
+        mockInputBoxResponse,
+        mockMessageResponse,
+        getCommandExecutionLog,
+        clearCommandExecutionLog,
+        waitForEvent,
+        spyOnEvent,
+        createMockCancellationToken,
+        Uri,
+    } as TestContext;
+}
+
+export type TestContext = {
+    resetAllMocks: typeof resetAllMocks;
+    window: typeof window;
+    workspace: typeof workspace;
+    createMockTextDocument: typeof createMockTextDocument;
+    createMockTextEditor: typeof createMockTextEditor;
+    createMockExtensionContext: typeof createMockExtensionContext;
+    setupActiveEditor: typeof setupActiveEditor;
+    addMockFile: typeof addMockFile;
+    mockQuickPickResponse: typeof mockQuickPickResponse;
+    mockInputBoxResponse: typeof mockInputBoxResponse;
+    mockMessageResponse: typeof mockMessageResponse;
+    getCommandExecutionLog: typeof getCommandExecutionLog;
+    clearCommandExecutionLog: typeof clearCommandExecutionLog;
+    waitForEvent: typeof waitForEvent;
+    spyOnEvent: typeof spyOnEvent;
+    createMockCancellationToken: typeof createMockCancellationToken;
+    Uri: typeof Uri;
+};
+
 // Re-export commonly used test utilities
 export {
     MockTextDocument,

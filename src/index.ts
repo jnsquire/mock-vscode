@@ -173,7 +173,6 @@ export type {
     QuickInputButton,
     QuickPickOptions,
     InputBoxOptions,
-    InputBoxValidationMessage,
     MessageOptions,
     MessageItem,
     StatusBarItem,
@@ -187,7 +186,19 @@ export type {
     ProgressOptions,
     ColorTheme,
 } from './window';
-export { TerminalLocation } from './window';
+
+export {
+    MockOutputChannel,
+    MockStatusBarItem,
+    MockTerminal,
+    TerminalLocation,
+    isMockOutputChannel,
+    asMockOutputChannel,
+    isMockStatusBarItem,
+    asMockStatusBarItem,
+    isMockTerminal,
+    asMockTerminal,
+} from './window';
 
 // ============================================================================
 // Workspace types
@@ -200,6 +211,15 @@ export type {
     FileSystem,
     TextDocumentContentProvider,
     FileSystemWatcher,
+} from './workspace';
+
+export {
+    MockFileSystem,
+    isMockFileSystem,
+    asMockFileSystem,
+    MockFileSystemWatcher,
+    isMockFileSystemWatcher,
+    asMockFileSystemWatcher,
 } from './workspace';
 
 // ============================================================================
@@ -321,7 +341,11 @@ export {
     waitForEvent,
     spyOnEvent,
     createMockCancellationToken,
-} from './testUtils';
+    createTestContext,
+} from './deprecations';
+
+import * as testing from './testing';
+export { testing };
 
 // ============================================================================
 // Authentication types
@@ -344,15 +368,6 @@ export type {
 // Chat types
 // ============================================================================
 
-export {
-    ChatResultFeedbackKind,
-    ChatResponseMarkdownPart,
-    ChatResponseFileTreePart,
-    ChatResponseAnchorPart,
-    ChatResponseProgressPart,
-    ChatResponseReferencePart,
-    ChatResponseCommandButtonPart,
-} from './chat';
 export type {
     ChatContext,
     ChatRequest,
@@ -367,15 +382,20 @@ export type {
     ChatLanguageModelToolReference,
 } from './chat';
 
+export {
+    ChatResultFeedbackKind,
+    ChatResponseMarkdownPart,
+    ChatResponseFileTreePart,
+    ChatResponseAnchorPart,
+    ChatResponseProgressPart,
+    ChatResponseReferencePart,
+    ChatResponseCommandButtonPart,
+} from './chat';
+
 // ============================================================================
 // Comments types
 // ============================================================================
 
-export {
-    CommentMode,
-    CommentThreadState,
-    CommentThreadCollapsibleState,
-} from './comments';
 export type {
     Comment,
     CommentAuthorInformation,
@@ -384,6 +404,11 @@ export type {
     CommentingRangeProvider,
     CommentReaction,
     CommentReply,
+} from './comments';
+export {
+    CommentMode,
+    CommentThreadState,
+    CommentThreadCollapsibleState,
 } from './comments';
 
 // ============================================================================
@@ -396,6 +421,16 @@ export type { L10nBundle } from './l10n';
 // Language Model types
 // ============================================================================
 
+export type {
+    LanguageModelChat,
+    LanguageModelChatSelector,
+    LanguageModelChatRequestOptions,
+    LanguageModelChatResponse,
+    LanguageModelChatTool,
+    LanguageModelToolInformation,
+    LanguageModelTool,
+} from './lm';
+
 export {
     LanguageModelChatMessageRole,
     LanguageModelChatToolMode,
@@ -407,19 +442,21 @@ export {
     LanguageModelToolResult,
     LanguageModelError,
 } from './lm';
-export type {
-    LanguageModelChat,
-    LanguageModelChatSelector,
-    LanguageModelChatRequestOptions,
-    LanguageModelChatResponse,
-    LanguageModelChatTool,
-    LanguageModelToolInformation,
-    LanguageModelTool,
-} from './lm';
-
 // ============================================================================
 // Notebook types
 // ============================================================================
+
+export type {
+    NotebookRange,
+    NotebookCell,
+    NotebookDocument,
+    NotebookEditor,
+    NotebookController,
+    NotebookCellExecution,
+    NotebookSerializer,
+    NotebookCellStatusBarItem,
+    NotebookCellStatusBarItemProvider,
+} from './notebooks';
 
 export {
     NotebookCellKind,
@@ -431,17 +468,6 @@ export {
     NotebookCellOutput,
     NotebookCellData,
     NotebookData,
-} from './notebooks';
-export type {
-    NotebookRange,
-    NotebookCell,
-    NotebookDocument,
-    NotebookEditor,
-    NotebookController,
-    NotebookCellExecution,
-    NotebookSerializer,
-    NotebookCellStatusBarItem,
-    NotebookCellStatusBarItemProvider,
 } from './notebooks';
 
 // ============================================================================
@@ -461,15 +487,6 @@ export type {
 // Test types
 // ============================================================================
 
-export {
-    TestRunProfileKind,
-    MockTestTag,
-    MockTestItemCollection,
-    MockTestRunRequest,
-    MockTestMessage,
-    MockTestMessageStackFrame,
-    MockTestCoverageCount,
-} from './tests';
 export type {
     TestController,
     TestItem,
@@ -482,8 +499,18 @@ export type {
     TestCoverageCount,
 } from './tests';
 
+export {
+    TestRunProfileKind,
+    MockTestTag,
+    MockTestItemCollection,
+    MockTestRunRequest,
+    MockTestMessage,
+    MockTestMessageStackFrame,
+    MockTestCoverageCount,
+} from './tests';
+
 // ============================================================================
 // Version
 // ============================================================================
 
-export const version = '1.85.0';
+export const version = '1.0';

@@ -1,10 +1,11 @@
 import { debug } from '../debug';
+import { testing } from '../index';
 import { SourceBreakpoint } from '../debug';
 import { Position, Range, Location } from '../position';
 
 describe('debug mock', () => {
     afterEach(() => {
-        debug._reset();
+        testing.resetAllMocks();
     });
 
     test('start and stop debugging and active session', async () => {

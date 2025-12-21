@@ -1,8 +1,9 @@
 import { lm, LanguageModelToolResult } from '../lm';
+import { testing } from '../index';
 
 describe('lm mock', () => {
     afterEach(() => {
-        lm._reset();
+        testing.resetAllMocks();
     });
 
     test('register tool and invoke', async () => {

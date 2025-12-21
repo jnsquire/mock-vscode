@@ -59,6 +59,8 @@ export class MarkdownString {
     }
 }
 
+import type { DecorationRangeBehavior, OverviewRulerLane } from './enums';
+
 /**
  * Theme color
  */
@@ -119,8 +121,8 @@ export class ColorPresentation {
  */
 export interface DecorationRenderOptions {
     isWholeLine?: boolean;
-    rangeBehavior?: import('./enums').DecorationRangeBehavior;
-    overviewRulerLane?: import('./enums').OverviewRulerLane;
+    rangeBehavior?: DecorationRangeBehavior;
+    overviewRulerLane?: OverviewRulerLane;
     light?: ThemableDecorationRenderOptions;
     dark?: ThemableDecorationRenderOptions;
     backgroundColor?: string | ThemeColor;

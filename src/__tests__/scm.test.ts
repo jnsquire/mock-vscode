@@ -1,9 +1,10 @@
 import { scm } from '../scm';
+import { testing } from '../index';
 import { Uri } from '../uri';
 
 describe('scm mock', () => {
     afterEach(() => {
-        scm._reset();
+        testing.resetAllMocks();
     });
 
     test('create source control and resource group', () => {

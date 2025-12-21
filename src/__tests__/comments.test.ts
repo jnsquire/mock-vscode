@@ -1,9 +1,10 @@
 import { comments } from '../comments';
+import { testing } from '../index';
 import { Uri } from '../uri';
 
 describe('comments mock', () => {
     afterEach(() => {
-        comments._reset();
+        testing.resetAllMocks();
     });
 
     test('create controller and comment thread', () => {
